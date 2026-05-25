@@ -1,0 +1,127 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="stationery2.MainWindow"
+        Title="stationery2">
+	<Grid ColumnDefinitions="auto,*" RowDefinitions="auto,*,*,*,*"
+			  VerticalAlignment="Top" HorizontalAlignment="Stretch">
+		<StackPanel Grid.Row="0" Grid.Column="0"
+					Orientation="Horizontal"
+					Spacing="10" Margin="20">
+			<TextBlock Text="ООО «41 размер»"
+					   FontSize="22"
+					   FontWeight="Bold"
+					   VerticalAlignment="Center"/>
+		</StackPanel>
+		<StackPanel Grid.Row="0" Grid.Column="1"
+					HorizontalAlignment="Right"
+					Spacing="10" Margin="20">
+			<TextBlock Text="{Binding UserName}"/>
+			<TextBlock Text="{Binding RoleName}"
+					   Foreground="Gray" FontSize="16"/>
+		</StackPanel>
+
+		<Separator Grid.Row="1" Grid.ColumnSpan="2"/>
+		<StackPanel Grid.Row="2" Grid.Column="1"
+					Orientation="Horizontal"
+					Margin="5">
+			<TextBox x:Name="SearchBox"
+					 Watermark="Поиск..."
+					 Width="350"
+					 TextChanged="TextBox_TextChanged"/>
+			<ComboBox x:Name="SortBox"
+					  SelectionChanged="ComboBox_SelectionChanged">
+				<ComboBoxItem Content="Цена|по возрастанию"/>
+				<ComboBoxItem Content="Цена|по убыванию"/>
+			</ComboBox>
+			<ComboBox x:Name="DiscountBox" SelectionChanged="ComboBox_SelectionChanged"/>
+			<TextBlock x:Name="CountBox"
+                   VerticalAlignment="Center"
+                   FontWeight="Bold"
+                   Text="0 из 0"/>
+		</StackPanel>
+
+		<StackPanel Grid.Row="3" Grid.Column="0"
+					Margin="25" VerticalAlignment="Center">
+			<Button Content="Новый товар" x:Name="AddProductButton"
+					Click="AddProduct_Click"
+					IsVisible="False"
+					HorizontalContentAlignment="Center"
+					HorizontalAlignment="Stretch"/>
+			<Button Content="Заказы" x:Name="OrdertButton"
+					Click="Order_Click"
+					IsVisible="False"
+					HorizontalContentAlignment="Center"
+					HorizontalAlignment="Stretch"/>
+			<Button Content="Статистика" x:Name="StatisticButton"
+					Click="Statistic_Click"
+					IsVisible="False"
+					HorizontalContentAlignment="Center"
+					HorizontalAlignment="Stretch"/>
+			<Button Content="Выйти"
+					HorizontalContentAlignment="Center"
+					HorizontalAlignment="Stretch"
+						Click="Logout_Click"/>
+		</StackPanel>
+
+		<ScrollViewer Grid.Row="3" Grid.Column="1"
+					  MinHeight="650"
+					  MinWidth="600"
+					  VerticalAlignment="Top">
+			<ListBox x:Name="ProductList"
+					 SelectionChanged="ProductList_SelectionChanged">
+				<ListBox.ItemTemplate>
+					<DataTemplate>
+						<Border BorderThickness="1" BorderBrush="Black">
+							<Grid ColumnDefinitions="220,*,90"
+								  Margin="15">
+								<Border BorderThickness="1"
+										BorderBrush="Black"
+										Grid.Column="0"
+										Margin="0,0,15,0">
+									<Image Source="{Binding ProductImage}"/>
+								</Border>
+
+								<Border BorderThickness="1"
+										BorderBrush="Black"
+										Grid.Column="1"
+										Margin="0,0,15,0"
+										Padding="5">
+									<StackPanel>
+										<TextBlock Text="{Binding ProductName}"
+												 FontWeight="Bold"/>
+										<TextBlock Text="{Binding Description}"
+												   TextWrapping="Wrap"/>
+										<TextBlock>
+											<Run Text="Производитель:"/>
+											<Run Text="{Binding ManufacturerName}"/>
+										</TextBlock>
+										<StackPanel Spacing="5" Orientation="Horizontal">
+											<TextBlock Text="{Binding CostText}"
+											TextDecorations="Strikethrough"
+											IsVisible="{Binding HasDiscount}"/>
+
+											<TextBlock Text="{Binding FinalCostText}"
+													   FontWeight="Bold"/>
+										</StackPanel>
+									</StackPanel>
+								</Border>
+
+								<Border BorderThickness="1"
+										BorderBrush="Black"
+										Grid.Column="2"
+										>
+									<TextBlock Text="{Binding DiscountText}"
+											 VerticalAlignment="Center"
+											  HorizontalAlignment="Center"/>
+								</Border>
+							</Grid>
+						</Border>
+					</DataTemplate>
+				</ListBox.ItemTemplate>
+			</ListBox>
+		</ScrollViewer>
+	</Grid>
+</Window>

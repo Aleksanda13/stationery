@@ -1,0 +1,96 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="stationery2.OrderWindow"
+        Title="OrderWindow">
+	<Grid ColumnDefinitions="auto,*" RowDefinitions="auto,*,*,*,*"
+			  VerticalAlignment="Top" HorizontalAlignment="Stretch">
+		<StackPanel Grid.Row="0" Grid.Column="0"
+					Orientation="Horizontal"
+					Spacing="10" Margin="20">
+			<TextBlock Text="Заказы"
+					   FontSize="22"
+					   FontWeight="Bold"
+					   VerticalAlignment="Center"/>
+		</StackPanel>
+
+		<Separator Grid.Row="1" Grid.ColumnSpan="2"/>
+		<StackPanel Grid.Row="2" Grid.Column="1"
+					Orientation="Horizontal"
+					Margin="5">
+			<TextBox x:Name="SearchBox"
+				 Width="250" TextChanged="SearchBox_TextChanged"
+				 Watermark="Поиск по номеру или ФИО"/>
+
+			<ComboBox x:Name="SortBox" SelectionChanged="ComboBox_SelectionChanged">
+				<ComboBoxItem Content="Сначала новые"/>
+				<ComboBoxItem Content="Сначала старые"/>
+			</ComboBox>
+
+			<ComboBox x:Name="CostFilterBox" SelectionChanged="ComboBox_SelectionChanged"/>
+		</StackPanel>
+
+		<StackPanel Grid.Row="3" Grid.Column="0"
+					Margin="25" VerticalAlignment="Center">
+			<Button Content="Выйти"
+					HorizontalContentAlignment="Center"
+					HorizontalAlignment="Stretch"
+					Click="Logout_Click"/>
+		</StackPanel>
+
+		<ScrollViewer Grid.Row="3" Grid.Column="1"
+					  MinHeight="650"
+					  MinWidth="600"
+					  VerticalAlignment="Top">
+			<ListBox x:Name="OrdersList">
+				<ListBox.ItemTemplate>
+					<DataTemplate>
+						<Border BorderBrush="Gray"
+								BorderThickness="1"
+								CornerRadius="6"
+								Padding="10"
+								Margin="0,0,0,10">
+
+							<StackPanel Spacing="5">
+
+								<TextBlock FontSize="18"
+										   FontWeight="Bold">
+									<Run Text="Заказ №"/>
+									<Run Text="{Binding OrderId}"/>
+								</TextBlock>
+
+								<TextBlock>
+									<Run Text="Клиент: "/>
+									<Run Text="{Binding ClientName}"/>
+								</TextBlock>
+
+								<TextBlock>
+									<Run Text="Статус: "/>
+									<Run Text="{Binding StatusName}"/>
+								</TextBlock>
+
+								<TextBlock>
+									<Run Text="Дата создания: "/>
+									<Run Text="{Binding CreateDateText}"/>
+								</TextBlock>
+
+								<TextBlock>
+									<Run Text="Дата завершения: "/>
+									<Run Text="{Binding EndDateText}"/>
+								</TextBlock>
+
+								<TextBlock>
+									<Run Text="Стоимость: "/>
+									<Run Text="{Binding CostText}"/>
+								</TextBlock>
+
+							</StackPanel>
+						</Border>
+					</DataTemplate>
+				</ListBox.ItemTemplate>
+			</ListBox>
+		</ScrollViewer>
+	</Grid>
+</Window>

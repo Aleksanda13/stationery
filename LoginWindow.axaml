@@ -1,0 +1,46 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="stationery2.LoginWindow"
+        Title="LoginWindow">
+	<Grid VerticalAlignment="Center" HorizontalAlignment="Center">
+		<Border BorderBrush="#ffcc99" BorderThickness="2"
+				CornerRadius="15"
+				Width="400">
+			<Grid RowDefinitions="auto,*,*,*,*">
+				<StackPanel Grid.Row="0" Orientation="Horizontal"
+							Spacing="10" Margin="20">
+					<TextBlock Text="ООО «41 размер»"
+							   FontSize="22"
+							   FontWeight="Bold"
+							   VerticalAlignment="Center"/>
+				</StackPanel>
+
+				<TextBox Grid.Row="1" Margin="20,0"
+						 Watermark="Введите логин:"
+						 x:Name="LoginBox"/>
+				<TextBox Grid.Row="2" Margin="20"
+						 Watermark="Введите пароль:"
+						 x:Name="PasswordBox"/>
+
+				<Button Content="Войти"
+						Grid.Row="3"
+						HorizontalAlignment="Stretch"
+						HorizontalContentAlignment="Center"
+						Margin="20,0"
+						Click="Login_Click"/>
+
+				<Button Content="Гостевой режим"
+						Grid.Row="4"
+						HorizontalAlignment="Stretch"
+						HorizontalContentAlignment="Center"
+						Background="#ffcc99"
+						Foreground="Black"
+						Margin="20,10"
+						Click="Guest_Click"/>
+			</Grid>
+		</Border>
+	</Grid>
+</Window>

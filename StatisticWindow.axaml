@@ -1,0 +1,32 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="stationery2.StatisticWindow"
+        Title="StatisticWindow">
+	<Grid RowDefinitions="auto,auto,auto,auto,auto"
+		  Margin="20">
+
+		<TextBlock Text="Статистика по заказам"
+				   FontSize="24"
+				   FontWeight="Bold"
+				   HorizontalAlignment="Center"/>
+
+		<TextBlock x:Name="TotalOrdersText"
+				   Grid.Row="1"
+				   FontSize="18"/>
+
+		<TextBlock x:Name="CompletedOrdersText"
+				   Grid.Row="2"
+				   FontSize="18"/>
+
+		<TextBlock x:Name="TotalCostText"
+				   Grid.Row="3"
+				   FontSize="18"/>
+
+		<TextBlock x:Name="AverageCostText"
+				   Grid.Row="4"
+				   FontSize="18"/>
+	</Grid>
+</Window>
